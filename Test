@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Document</title>
+</head>
+<body>
+<style>
+
+.logo {
+  width: 45px;
+  height: 45px;
+}
+
+.menu {
+  display: flex;
+  list-style: none;
+  
+}
+
+.head {
+  align-items: center;
+  display: flex;
+  justify-content: space-between;
+}
+
+.menu li a {
+  text-decoration: none;
+ 
+}
+
+.menu li {
+  padding: 5px 10px;
+    border: 1.1px solid;
+    
+}
+
+.menu li:first-child {
+  border-radius: 5px 0px 0px 5px;
+}
+
+
+
+.menu li:last-child {
+  border-radius: 0px 5px 5px 0px;
+}
+
+.hero {
+  width: 100%;
+  height: 300px;
+  margin-top: 10px;
+  border-top: 2px solid black;
+}
+
+.headquarter {
+    padding: 10px 40px;
+  border-top :2px solid black;
+}
+
+.headquarter-list {
+  display: flex;
+
+  gap: 20px;
+}
+
+.headquarter-list .hl .hl-image {
+  border-radius: 50%;
+  width: 100px;
+  height: 100px;
+  border: 2px solid black;
+
+}
+
+#nama {
+  width: 200px;
+  border-radius: 5px;
+}
+
+#tgl-lahir {
+  width: 205px;
+  border-radius: 5px;
+}
+
+.headquarter-list .hl p {
+  text-align: center  ;
+}
+
+#pesan {
+  width: 205px;
+  border-radius: 5px;
+}
+
+#submit {
+    width: 320px;
+
+}
+
+</style>
+
+  <nav>
+    <div class="head">
+      <img class="logo" src="Screenshot (6).png" alt="">
+       <ul class="menu">
+        <li><a href="">Home</a></li>
+        <li><a href="">Our Profile</a></li>
+        <li><a href="">Portofolio</a></li>
+        <li><a href="">Manage Us</a></li>
+       </ul>
+    </div>
+  </nav>
+
+
+
+  <section class="hero">
+    <h3>Hi <span id="name"></span> Welcome to Website</h3>
+    <p style="margin-top:-10px">Hai selamat datang di Website ini, disini saya hanya belajar iseng dan coba coba masuk kedalam dunia pemprograman jadi jangan terlalu dianggap serius.</p>
+
+  </section>
+  <section class="headquarter">
+    <h3>Our Headquarter</h3>
+
+    <div class="headquarter-list">
+      <div class="hl">
+            <div class="hl-image"></div>
+            <p>Test</p>
+      </div>
+
+      <div class="hl">
+            <div class="hl-image"></div>
+            <p>Test</p>
+      </div>
+      <div class="hl">
+            <div class="hl-image"></div>
+            <p>Test</p>
+      </div>
+    </div>
+
+
+  </section>
+  <section class="headquarter">
+      <h3>Message us</h3>
+
+          <div style="display: flex;gap:30px;">
+            <div style="flex:1">
+ <form id="myForm">
+            <table>
+              <tr>
+                <td>Nama</td>
+                <td>:</td>
+
+                <td><input type="text" name="nama" id="nama" required></td>
+              </tr>
+              <tr>
+                <td>Tanggal Lahir</td>
+                <td>:</td>
+
+                <td><input type="date" name="tgl-lahir" id="tgl-lahir" required></td>
+              </tr>
+              <tr>
+                <td>Jenis Kelamin</td>
+                <td>:</td>
+                <td>
+                    <div class="gender-radio">
+
+<input type="radio" id="Laki laki" name="gender" value="Laki laki">
+<label for="lakilaki">Laki laki</label><br>
+<input type="radio" id="Perempuan" name="gender" value="Perempuan">
+<label for="perempuan">Perempuan</label>
+
+
+                    </div>
+                </td>
+              </tr>
+              <tr>
+                <td>Pesan</td>
+                <td>:</td>
+                <td><textarea name="" id="pesan" required></textarea></td>
+              </tr>
+            </table>
+            
+            <button type="submit" id="submit">Submit</button>
+        </form>
+            </div>
+            <div style="border: 1px solid black;flex:1" id="hasil">
+                
+
+            </div>
+          </div>
+  </section>
+  
+  <footer>
+
+  </footer>
+
+  <script>
+      let nama = prompt('Siapa nama kamu ?');
+      document.getElementById('name').innerHTML = nama;
+
+      
+
+
+       document.getElementById('myForm').onsubmit = function(event) {
+        event.preventDefault(); // Prevents the default form submission
+
+     
+        let namaForm = document.getElementById('nama').value;
+
+      let tglLahirForm = document.getElementById('tgl-lahir').value;
+         const selectedRadio = document.querySelector('input[name="gender"]:checked').value;
+      let pesan = document.getElementById('pesan').value;
+      let currenttime=new Date()
+        document.getElementById('hasil').innerHTML = `
+      Current Time: ${currenttime}<br><br>
+      Nama :${namaForm}<br>
+      Tanggal Lahir :${tglLahirForm}<br>
+      Jenis Kelamin :${selectedRadio}<br>
+      Pesan :${pesan}<br>
+
+        `
+
+
+
+
+    };
+
+
+  </script>
+</body>
+  </html>
